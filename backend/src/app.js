@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import sequelize from "./config/db.js";
 import User from "./models/User.js";
 import Transaction from "./models/Transaction.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import transactionRoutes from "./routes/transactionRoutes.js";
@@ -16,7 +17,7 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
-
+app.use("/api/payment", paymentRoutes);
 app.get("/", (req, res) => {
   res.send("Backend running 🚀");
 });
